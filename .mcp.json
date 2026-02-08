@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "strava": {
+      "command": "node",
+      "args": ["build/index.js"]
+    }
+  }
+}
