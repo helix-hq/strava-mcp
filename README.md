@@ -4,6 +4,8 @@ MCP server for the [Strava API v3](https://developers.strava.com/docs/reference/
 
 **Read-only by default.** Pass `--write` to enable mutating tools (create/update activities, star segments).
 
+OpenClaw-specific onboarding and sidecar setup: [`OPENCLAW.md`](OPENCLAW.md).
+
 ## Getting started
 
 ### 1. Create a Strava API application
