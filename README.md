@@ -119,6 +119,8 @@ When a request returns 401 and refresh credentials are available, the server wil
 
 ## Tools
 
+Tools declare [MCP tool annotations](https://modelcontextprotocol.io/specification/2025-06-18/server/tools#tool-annotations) so clients can tell reads from writes. Every read tool sets `readOnlyHint: true` and `openWorldHint: true`. Write tools set `readOnlyHint: false`; `destructiveHint` is true only when the call overwrites or removes data, and `idempotentHint` is true when repeating the same arguments has no further effect. All tools set `openWorldHint: true` because they call the Strava API.
+
 ### Read tools (always available)
 
 #### Athlete

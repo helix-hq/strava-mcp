@@ -1,6 +1,31 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { StravaClient } from "../strava-client.js";
+
+const createActivityAnnotations: ToolAnnotations = {
+  title: "Create Activity",
+  readOnlyHint: false,
+  destructiveHint: false,
+  idempotentHint: false,
+  openWorldHint: true,
+};
+
+const updateActivityAnnotations: ToolAnnotations = {
+  title: "Update Activity",
+  readOnlyHint: false,
+  destructiveHint: true,
+  idempotentHint: true,
+  openWorldHint: true,
+};
+
+const starSegmentAnnotations: ToolAnnotations = {
+  title: "Star Segment",
+  readOnlyHint: false,
+  destructiveHint: true,
+  idempotentHint: true,
+  openWorldHint: true,
+};
 
 export function registerWriteTools(
   server: McpServer,
@@ -34,6 +59,7 @@ export function registerWriteTools(
         .optional()
         .describe("Whether this is a commute"),
     },
+    createActivityAnnotations,
     async (params) => ({
       content: [
         {
@@ -63,6 +89,7 @@ export function registerWriteTools(
         .optional()
         .describe("Mute activity from appearing in followers' feeds"),
     },
+    updateActivityAnnotations,
     async ({ activity_id, ...body }) => ({
       content: [
         {
@@ -82,6 +109,7 @@ export function registerWriteTools(
       segment_id: z.number().describe("Segment ID"),
       starred: z.boolean().describe("true to star, false to unstar"),
     },
+    starSegmentAnnotations,
     async ({ segment_id, starred }) => ({
       content: [
         {

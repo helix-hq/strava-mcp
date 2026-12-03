@@ -1,6 +1,15 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { StravaClient } from "../strava-client.js";
+
+function readAnnotations(title: string): ToolAnnotations {
+  return {
+    title,
+    readOnlyHint: true,
+    openWorldHint: true,
+  };
+}
 
 const Pagination = {
   page: z.number().optional().describe("Page number (default 1)"),
@@ -20,6 +29,7 @@ export function registerReadTools(
     "get_athlete",
     "Get the currently authenticated athlete",
     {},
+    readAnnotations("Get Athlete"),
     async () => ({
       content: [
         { type: "text", text: JSON.stringify(await client.get("/athlete")) },
@@ -31,6 +41,7 @@ export function registerReadTools(
     "get_athlete_stats",
     "Get stats for an athlete (totals, recent, YTD, all-time)",
     { athlete_id: z.number().describe("Athlete ID") },
+    readAnnotations("Get Athlete Stats"),
     async ({ athlete_id }) => ({
       content: [
         {
@@ -47,6 +58,7 @@ export function registerReadTools(
     "get_athlete_zones",
     "Get heart rate and power zones for the authenticated athlete",
     {},
+    readAnnotations("Get Athlete Zones"),
     async () => ({
       content: [
         {
@@ -73,6 +85,7 @@ export function registerReadTools(
         .describe("Unix epoch timestamp — only activities after this time"),
       ...Pagination,
     },
+    readAnnotations("List Activities"),
     async (params) => ({
       content: [
         {
@@ -95,6 +108,7 @@ export function registerReadTools(
         .optional()
         .describe("Include all segment efforts (default false)"),
     },
+    readAnnotations("Get Activity"),
     async ({ activity_id, include_all_efforts }) => ({
       content: [
         {
@@ -116,6 +130,7 @@ export function registerReadTools(
       activity_id: z.number().describe("Activity ID"),
       ...Pagination,
     },
+    readAnnotations("List Activity Comments"),
     async ({ activity_id, ...rest }) => ({
       content: [
         {
@@ -135,6 +150,7 @@ export function registerReadTools(
       activity_id: z.number().describe("Activity ID"),
       ...Pagination,
     },
+    readAnnotations("List Activity Kudoers"),
     async ({ activity_id, ...rest }) => ({
       content: [
         {
@@ -151,6 +167,7 @@ export function registerReadTools(
     "list_activity_laps",
     "List laps of an activity",
     { activity_id: z.number().describe("Activity ID") },
+    readAnnotations("List Activity Laps"),
     async ({ activity_id }) => ({
       content: [
         {
@@ -167,6 +184,7 @@ export function registerReadTools(
     "get_activity_zones",
     "Get heart rate and power zones of an activity",
     { activity_id: z.number().describe("Activity ID") },
+    readAnnotations("Get Activity Zones"),
     async ({ activity_id }) => ({
       content: [
         {
@@ -194,6 +212,7 @@ export function registerReadTools(
         .optional()
         .describe("Key results by stream type (default true)"),
     },
+    readAnnotations("Get Activity Streams"),
     async ({ activity_id, keys, key_by_type }) => ({
       content: [
         {
@@ -215,6 +234,7 @@ export function registerReadTools(
     "get_segment",
     "Get details of a specific segment",
     { segment_id: z.number().describe("Segment ID") },
+    readAnnotations("Get Segment"),
     async ({ segment_id }) => ({
       content: [
         {
@@ -247,6 +267,7 @@ export function registerReadTools(
         .optional()
         .describe("Maximum climb category (0–5)"),
     },
+    readAnnotations("Explore Segments"),
     async (params) => ({
       content: [
         {
@@ -263,6 +284,7 @@ export function registerReadTools(
     "list_starred_segments",
     "List segments starred by the authenticated athlete",
     Pagination,
+    readAnnotations("List Starred Segments"),
     async (params) => ({
       content: [
         {
@@ -281,6 +303,7 @@ export function registerReadTools(
     "get_segment_effort",
     "Get details of a specific segment effort",
     { effort_id: z.number().describe("Segment effort ID") },
+    readAnnotations("Get Segment Effort"),
     async ({ effort_id }) => ({
       content: [
         {
@@ -308,6 +331,7 @@ export function registerReadTools(
         .describe("ISO 8601 end date filter"),
       ...Pagination,
     },
+    readAnnotations("List Segment Efforts"),
     async ({ segment_id, ...rest }) => ({
       content: [
         {
@@ -334,6 +358,7 @@ export function registerReadTools(
         ),
       key_by_type: z.boolean().optional().describe("Key results by type"),
     },
+    readAnnotations("Get Segment Streams"),
     async ({ segment_id, keys, key_by_type }) => ({
       content: [
         {
@@ -361,6 +386,7 @@ export function registerReadTools(
         ),
       key_by_type: z.boolean().optional().describe("Key results by type"),
     },
+    readAnnotations("Get Segment Effort Streams"),
     async ({ effort_id, keys, key_by_type }) => ({
       content: [
         {
@@ -382,6 +408,7 @@ export function registerReadTools(
     "get_route",
     "Get details of a specific route",
     { route_id: z.number().describe("Route ID") },
+    readAnnotations("Get Route"),
     async ({ route_id }) => ({
       content: [
         {
@@ -399,6 +426,7 @@ export function registerReadTools(
       athlete_id: z.number().describe("Athlete ID"),
       ...Pagination,
     },
+    readAnnotations("List Athlete Routes"),
     async ({ athlete_id, ...rest }) => ({
       content: [
         {
@@ -415,6 +443,7 @@ export function registerReadTools(
     "get_route_streams",
     "Get data streams for a route",
     { route_id: z.number().describe("Route ID") },
+    readAnnotations("Get Route Streams"),
     async ({ route_id }) => ({
       content: [
         {
@@ -433,6 +462,7 @@ export function registerReadTools(
     "get_club",
     "Get details of a specific club",
     { club_id: z.number().describe("Club ID") },
+    readAnnotations("Get Club"),
     async ({ club_id }) => ({
       content: [
         {
@@ -447,6 +477,7 @@ export function registerReadTools(
     "list_athlete_clubs",
     "List clubs the authenticated athlete is a member of",
     Pagination,
+    readAnnotations("List Athlete Clubs"),
     async (params) => ({
       content: [
         {
@@ -464,6 +495,7 @@ export function registerReadTools(
       club_id: z.number().describe("Club ID"),
       ...Pagination,
     },
+    readAnnotations("List Club Members"),
     async ({ club_id, ...rest }) => ({
       content: [
         {
@@ -483,6 +515,7 @@ export function registerReadTools(
       club_id: z.number().describe("Club ID"),
       ...Pagination,
     },
+    readAnnotations("List Club Activities"),
     async ({ club_id, ...rest }) => ({
       content: [
         {
@@ -501,6 +534,7 @@ export function registerReadTools(
     "get_gear",
     "Get details of a piece of gear/equipment",
     { gear_id: z.string().describe("Gear ID (e.g. 'b12345')") },
+    readAnnotations("Get Gear"),
     async ({ gear_id }) => ({
       content: [
         {
